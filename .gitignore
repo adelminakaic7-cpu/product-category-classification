@@ -216,3 +216,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Privremeni Jupyter fajlovi i keš
+.ipynb_checkpoints/
+*.pyc
+__pycache__/
+
+# Podaci i modeli
+data/*.csv
+!data/products.csv
