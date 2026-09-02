@@ -1,5 +1,4 @@
 import joblib
-import sys
 
 def predict(product_title):
     # 1. Učitavanje modela
@@ -16,24 +15,34 @@ def predict(product_title):
     confidence = max(probabilities) * 100
 
     # 3. Prikaz rezultata
-    print(f"\n--- Rezultat predikcije ---")
-    print(f"Naziv proizvoda: {product_title}")
+    print("\n----------------------------------------")
+    print(f"Naziv proizvoda:       {product_title}")
     print(f"Predviđena kategorija: {prediction}")
-    print(f"Pouzdanost modela: {confidence:.2f}%\n")
+    print(f"Pouzdanost modela:     {confidence:.2f}%")
+    print("----------------------------------------\n")
+
+def main():
+    print("==================================================")
+    print(" INTERAKTIVNO TESTIRANJE KLASIFIKATORA PROIZVODA ")
+    print("==================================================")
+    print("Ukucajte naziv proizvoda za predikciju.")
+    print("Za izlaz iz programa ukucajte 'izlaz'.\n")
+
+    while True:
+        # Pitanje korisniku za unos u terminalu
+        unos = input("Unesite naziv proizvoda: ").strip()
+        
+        # Preskoči ako je unos prazan (samo pritisnut Enter)
+        if not unos:
+            continue
+            
+        # Prekini petlju ako korisnik ukuca 'izlaz'
+        if unos.lower() == 'izlaz':
+            print("Hvala na korištenju! Doviđenja.")
+            break
+            
+        # Poziv funkcije za predikciju
+        predict(unos)
 
 if __name__ == '__main__':
-    # Ako se proslijedi naziv preko komandne linije, koristi njega; u suprotnom pokreni primjere
-    if len(sys.argv) > 1:
-        input_title = " ".join(sys.argv[1:])
-        predict(input_title)
-    else:
-        # Testni primjeri iz projektnog zadatka
-        test_examples = [
-            "Samsung Galaxy S21 Ultra 5G",
-            "Bosch NoFrost Fridge Freezer White",
-            "LG UltraGear Gaming Monitor 27 inch"
-        ]
-        
-        print("Pokretanje testnih primjera...")
-        for title in test_examples:
-            predict(title)
+    main()
